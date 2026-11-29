@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 460">
+
+	<!-- Definicion del degradado de fondo -->
+	<defs>
+		<linearGradient id="g">
+			<stop stop-color="#352b41" />
+			<stop offset="1" stop-color="#805a65" />
+		</linearGradient>
+	</defs>
+
+	<!-- Fondo principal -->
+	<rect
+        width="1200"
+        height="460"
+        fill="url(#g)"
+    />
+
+	<!-- Circulos decorativos -->
+	<circle
+        cx="965"
+        cy="240"
+        r="210"
+        fill="#fff"
+        opacity=".05"
+    />
+
+	<circle
+        cx="965"
+        cy="240"
+        r="185"
+        fill="none"
+        stroke="#fff"
+        opacity=".13"
+        stroke-width="2"
+    />
+
+	<!-- Fondo decorativo del collar -->
+	<circle
+        cx="899"
+        cy="251"
+        r="169"
+        fill="#b67e70"
+        opacity=".4"
+    />
+
+	<!-- Cadena del collar -->
+	<path
+        d="M723 91q3 230 176 290 173-60 176-290"
+        fill="none"
+        stroke="#f4d18b"
+        stroke-width="12"
+    />
+
+	<!-- Dije del collar -->
+	<path
+        d="M899 321l42 55-42 59-42-59z"
+        fill="#ffda8a"
+        stroke="#f7ead3"
+        stroke-width="5"
+    />
+
+	<!-- Cuerpo del anillo -->
+	<circle
+        cx="1022"
+        cy="180"
+        r="52"
+        fill="none"
+        stroke="#f4d18b"
+        stroke-width="16"
+    />
+
+	<!-- Piedra preciosa del anillo -->
+	<path
+        d="M1022 108l23 26-23 22-23-22z"
+        fill="#fff1cf"
+    />
+
+</svg>

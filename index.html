@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+
+<html lang="es" ng-app="miTiendaApp">
+
+	<head>
+
+		<!-- 1. CONFIGURACION GENERAL DE LA PAGINA
+        -->
+
+		<meta charset="utf-8">
+
+			<meta name="viewport"
+				  content="width=device-width, initial-scale=1">
+
+				<title>MiTienda | Un poquito de todo</title>
+
+				<!-- Hoja de estilos CSS -->
+
+				<link rel="stylesheet" href="css/styles.css">
+
+					<!-- Libreria AngularJS -->
+
+					<script defer=""
+							src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js">
+					</script>
+
+					<!-- Logica del carrito de compras -->
+
+					<script defer="" src="js/cart.js"></script>
+
+					<!-- Aplicacion principal de AngularJS -->
+
+					<script defer="" src="js/app.js"></script>
+
+				</head>
+
+
+	<body ng-controller="StoreController as vm">
+
+		<!-- Mensaje cuando JavaScript esta deshabilitado -->
+
+		<noscript>
+			Activa JavaScript para utilizar esta tienda.
+		</noscript>
+
+		<!-- Mensaje inicial de carga -->
+
+		<div id="startup">
+			Cargando aplicación…
+			Si este mensaje permanece, verifica tu conexión
+			a Internet y recarga la página.
+		</div>
+
+
+		<!-- Contenedor principal de AngularJS -->
+
+		<div ng-cloak="">
+
+			<!-- 2. ENCABEZADO DE LA TIENDA -->
+
+			<header class="top">
+
+				<div class="wrap header-inner">
+
+					<!-- Nombre comercial -->
+
+					<a class="brand" href="#inicio">
+						Mi<span>Tienda</span>
+					</a>
+
+					<!-- Boton del carrito de compras -->
+
+					<button class="cart-button"
+							ng-click="vm.openCart()"
+							type="button"
+							aria-label="Abrir carrito de compra">
+
+						🛒
+
+						<span>
+							{{vm.cart.count()}} artículos
+						</span>
+
+						<strong>
+							{{vm.cart.total() | currency:'$':2}}
+						</strong>
+
+					</button>
+
+				</div>
+
+			</header>
+
+
+			<!--  3. CONTENIDO PRINCIPAL -->
+
+			<main class="wrap" id="inicio">
+
+
+				<!-- 3.1. SLIDER DE PROMOCIONES -->
+
+				<section class="hero"
+						 aria-label="Promociones"
+						 ng-mouseenter="vm.paused=true"
+						 ng-mouseleave="vm.paused=false"
+						 ng-focusin="vm.paused=true"
+						 ng-focusout="vm.paused=false">
+
+					<!-- Imagen dinamica del slider -->
+
+					<img ng-src="{{vm.slides[vm.slide].image}}"
+						 alt="{{vm.slides[vm.slide].alt}}">
+
+						<!-- Informacion del banner -->
+
+						<div class="hero-copy">
+
+							<span class="eyebrow">
+								MITIENDA / ENCUENTRA DE TODO
+							</span>
+
+							<h1>
+								{{vm.slides[vm.slide].title}}
+							</h1>
+
+							<p>
+								{{vm.slides[vm.slide].text}}
+							</p>
+
+						</div>
+
+						<!-- Boton para retroceder -->
+
+						<button class="arrow prev"
+								type="button"
+								ng-click="vm.moveSlide(-1)"
+								aria-label="Anterior">
+
+							‹
+
+						</button>
+
+						<!-- Boton para avanzar -->
+
+						<button class="arrow next"
+								type="button"
+								ng-click="vm.moveSlide(1)"
+								aria-label="Siguiente">
+
+							›
+
+						</button>
+
+						<!-- Indicadores de posicion del slider -->
+
+						<div class="dots">
+
+							<button
+								ng-repeat="s in vm.slides track by $index"
+								type="button"
+								ng-click="vm.slide=$index"
+								ng-class="{active:vm.slide===$index}"
+								ng-attr-aria-label="Diapositiva {{$index+1}}"
+								ng-attr-aria-pressed="{{vm.slide===$index}}">
+							</button>
+
+						</div>
+
+					</section>
+
+
+				<!--  3.2. CATALOGO DE PRODUCTOS -->
+
+				<section class="catalog"
+						 aria-label="Catálogo de productos">
+
+
+					<!-- Barra de categorias y busqueda -->
+
+					<div class="toolbar">
+
+						<div>
+
+							<span class="eyebrow">
+								EXPLORA EL CATÁLOGO
+							</span>
+
+							<h2>
+								Productos de la categoría:
+
+								<span>
+									{{vm.categoryLabel(vm.category)}}
+								</span>
+
+							</h2>
+
+						</div>
+
+
+						<!-- Filtros de productos -->
+
+						<div class="filters">
+
+							<!-- Buscador por nombre -->
+
+							<label>
+
+								Buscar por nombre
+
+								<input type="search"
+									   ng-model="vm.search"
+									   placeholder="Ej. Samsung"
+									   maxlength="150">
+
+								</label>
+
+
+							<!-- Menu desplegable de categorias -->
+
+							<label>
+
+								Categoría
+
+								<select
+									ng-model="vm.category"
+									ng-options="c.value as c.label for c in vm.categories">
+
+								</select>
+
+							</label>
+
+						</div>
+
+					</div>
+
+
+					<!--  3.3. MENSAJES Y VALIDACIONES  -->
+
+					<!-- Mensaje durante la carga -->
+
+					<p class="status"
+					   role="status"
+					   ng-if="vm.loading">
+
+						Cargando productos…
+
+					</p>
+
+
+					<!-- Aviso cuando se utiliza el JSON local -->
+
+					<div class="status warning"
+						 ng-if="vm.offline">
+
+						No se pudo conectar a la API.
+						Mostrando copia local del JSON proporcionado.
+
+						<button class="link"
+								ng-click="vm.load()">
+
+							Reintentar
+
+						</button>
+
+					</div>
+
+
+					<!-- Mensaje de error de conexion -->
+
+					<div class="status warning"
+						 role="alert"
+						 ng-if="vm.error">
+
+						{{vm.error}}
+
+						<button class="link"
+								ng-click="vm.load()">
+
+							Reintentar
+
+						</button>
+
+					</div>
+
+
+					<!--  3.4. LISTADO DINAMICO DE PRODUCTOS -->
+
+					<div ng-if="!vm.loading && !vm.error">
+
+						<!-- Cantidad de productos encontrados -->
+
+						<p class="result-count">
+
+							{{visible.length}} productos encontrados
+
+						</p>
+
+
+						<!-- Contenedor de tarjetas -->
+
+						<div class="products">
+
+							<!-- Generacion dinamica de productos -->
+
+							<article
+								class="product"
+								ng-repeat="p in vm.products |
+                                       filter:vm.matchesCategory |
+                                       filter:{title:vm.search} |
+                                       orderBy:'id' as visible
+                                       track by p.id">
+
+
+								<!-- Imagen del producto -->
+
+								<div class="product-image">
+
+									<img ng-src="{{p.image}}"
+										 image-fallback=""
+										 alt="{{p.title}}"
+										 loading="lazy">
+
+									</div>
+
+
+								<!-- Informacion del producto -->
+
+								<div class="product-body">
+
+									<!-- Categoria -->
+
+									<span class="tag">
+										{{vm.categoryLabel(p.category)}}
+									</span>
+
+									<!-- Nombre -->
+
+									<h3>
+										{{p.title}}
+									</h3>
+
+									<!-- Descripcion resumida -->
+
+									<p>{{p.description | limitTo:100}}{{p.description.length > 100 ? '…' : ''}}</p>
+
+
+									<!-- Precio y boton de detalles -->
+
+									<div class="product-bottom">
+
+										<strong>
+											{{p.price | currency:'$':2}}
+										</strong>
+
+										<button class="primary"
+												type="button"
+												ng-click="vm.openProduct(p)">
+
+											Detalles
+
+										</button>
+
+									</div>
+
+								</div>
+
+							</article>
+
+						</div>
+
+
+						<!-- Mensaje cuando no existen resultados -->
+
+						<div class="status"
+							 ng-if="visible.length===0">
+
+							No encontramos productos con estos filtros.
+
+							<button class="link"
+									ng-click="vm.clearFilters()">
+
+								Limpiar filtros
+
+							</button>
+
+						</div>
+
+					</div>
+
+				</section>
+
+			</main>
+
+
+			<!--  4. PIE DE PAGINA  -->
+
+			<footer>
+
+				<div class="wrap">
+
+					MiTienda · Proyecto académico LIC941 · Compra simulada
+
+				</div>
+
+			</footer>
+
+
+			<!--  5. VENTANAS EMERGENTES O MODALES  -->
+
+			<div class="overlay"
+				 ng-if="vm.modal"
+				 ng-click="vm.closeModal()"
+				 ng-keydown="vm.modalKey($event)">
+
+				<section class="dialog"
+						 ng-class="{'wide':vm.modal==='cart'}"
+						 role="dialog"
+						 aria-modal="true"
+						 aria-labelledby="modalTitle"
+						 ng-click="$event.stopPropagation()"
+						 modal-focus="">
+
+
+					<!-- Boton general para cerrar el modal -->
+
+					<button class="close"
+							type="button"
+							ng-click="vm.closeModal()"
+							aria-label="Cerrar ventana">
+
+						×
+
+					</button>
+
+
+					<!--  5.1. MODAL DE DETALLES DEL PRODUCTO  -->
+
+					<div ng-if="vm.modal==='product' && vm.selected">
+
+
+						<!-- Imagen del producto seleccionado -->
+
+						<div class="detail-image">
+
+							<img ng-src="{{vm.selected.image}}"
+								 image-fallback=""
+								 alt="{{vm.selected.title}}">
+
+							</div>
+
+
+						<!-- Categoria del producto -->
+
+						<span class="tag">
+
+							{{vm.categoryLabel(vm.selected.category)}}
+
+						</span>
+
+
+						<!-- Nombre del producto -->
+
+						<h2 id="modalTitle">
+
+							{{vm.selected.title}}
+
+						</h2>
+
+
+						<!-- Precio del producto -->
+
+						<strong class="detail-price">
+
+							{{vm.selected.price | currency:'$':2}}
+
+						</strong>
+
+
+						<!-- Valoraciones del producto -->
+
+						<p class="rating">
+
+							★ {{vm.selected.rating.rate}} / 5 ·
+							{{vm.selected.rating.count}} valoraciones
+
+						</p>
+
+
+						<!-- Descripcion completa -->
+
+						<p>
+
+							{{vm.selected.description}}
+
+						</p>
+
+
+						<!-- Acciones del modal -->
+
+						<div class="actions">
+
+							<button class="secondary"
+									ng-click="vm.closeModal()">
+
+								Cancelar
+
+							</button>
+
+							<button class="primary"
+									ng-click="vm.addSelected()">
+
+								Agregar al carrito
+
+							</button>
+
+						</div>
+
+					</div>
+
+
+					<!--  5.2. MODAL DEL CARRITO DE COMPRAS  -->
+
+					<div ng-if="vm.modal==='cart'">
+
+						<h2 id="modalTitle">
+
+							Carrito de compra
+
+						</h2>
+
+
+						<!-- Mensaje de carrito vacio -->
+
+						<p ng-if="!vm.cart.items.length">
+
+							Tu carrito está vacío.
+
+						</p>
+
+
+						<!-- Tabla de productos agregados -->
+
+						<div class="table-scroll"
+							 ng-if="vm.cart.items.length">
+
+							<table>
+
+								<!-- Encabezados de la tabla -->
+
+								<thead>
+
+									<tr>
+
+										<th>Producto</th>
+
+										<th>Precio</th>
+
+										<th>Cantidad</th>
+
+										<th>Subtotal</th>
+
+										<th>
+
+											<span class="sr-only">
+												Acciones
+											</span>
+
+										</th>
+
+									</tr>
+
+								</thead>
+
+
+								<!-- Contenido dinamico de la tabla -->
+
+								<tbody>
+
+									<tr ng-repeat="item in vm.cart.items track by item.id">
+
+
+										<!-- Nombre del producto -->
+
+										<td>
+
+											{{item.title}}
+
+										</td>
+
+
+										<!-- Precio unitario -->
+
+										<td>
+
+											{{item.unitCents/100 | currency:'$':2}}
+
+										</td>
+
+
+										<!-- Control de cantidades -->
+
+										<td>
+
+											<div class="quantity">
+
+												<!-- Disminuir cantidad -->
+
+												<button
+													ng-click="vm.cart.change(item.id,-1)"
+													ng-disabled="item.quantity"
+													<=1"
+													aria-label="Reducir cantidad">
+
+													−
+
+												</button>
+
+
+												<!-- Cantidad actual -->
+
+												{{item.quantity}}
+
+
+												<!-- Aumentar cantidad -->
+
+												<button
+													ng-click="vm.cart.change(item.id,1)"
+													ng-disabled="item.quantity>=99"
+													aria-label="Aumentar cantidad">
+
+													+
+
+												</button>
+
+											</div>
+
+										</td>
+
+
+										<!-- Subtotal del producto -->
+
+										<td>
+
+											{{vm.cart.subtotal(item) | currency:'$':2}}
+
+										</td>
+
+
+										<!-- Eliminar producto -->
+
+										<td>
+
+											<button
+												class="link"
+												ng-click="vm.cart.remove(item.id)">
+
+												Quitar
+
+											</button>
+
+										</td>
+
+									</tr>
+
+								</tbody>
+
+							</table>
+
+						</div>
+
+
+						<!-- Total de la compra -->
+
+						<p class="total">
+
+							Total:
+
+							<strong>
+
+								{{vm.cart.total() | currency:'$':2}}
+
+							</strong>
+
+						</p>
+
+
+						<!-- Acciones del carrito -->
+
+						<div class="actions">
+
+							<button class="secondary"
+									ng-click="vm.closeModal()">
+
+								Cerrar
+
+							</button>
+
+							<button class="primary"
+									ng-disabled="!vm.cart.items.length"
+									ng-click="vm.pay()">
+
+								Pagar
+
+							</button>
+
+						</div>
+
+					</div>
+
+
+					<!-- ==================================
+                     5.3. MODAL DE PAGO EXITOSO
+                     ================================== -->
+
+					<div ng-if="vm.modal==='success'"
+						 class="success">
+
+
+						<!-- Icono de confirmacion -->
+
+						<div class="success-icon">
+
+							✓
+
+						</div>
+
+
+						<!-- Mensaje de confirmacion -->
+
+						<h2 id="modalTitle">
+
+							¡Compra exitosa!
+
+						</h2>
+
+
+						<!-- Informacion del pago simulado -->
+
+						<p>
+
+							Pago simulado por
+							{{vm.paidTotal | currency:'$':2}}.
+							Gracias por tu compra.
+
+						</p>
+
+
+						<!-- Regresar al catalogo -->
+
+						<button class="primary"
+								ng-click="vm.closeModal()">
+
+							Seguir comprando
+
+						</button>
+
+					</div>
+
+				</section>
+
+			</div>
+
+
+			<!--  6. NOTIFICACIONES DE LA APLICACION  -->
+
+			<div class="toast"
+				 role="status"
+				 ng-if="vm.toast">
+
+				{{vm.toast}}
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>

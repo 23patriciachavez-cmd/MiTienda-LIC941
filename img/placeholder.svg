@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 220">
+
+	<!-- Fondo de la imagen -->
+	<rect
+        width="300"
+        height="220"
+        rx="12"
+        fill="#f0f4f2"
+    />
+
+	<!-- Cuerpo de la bolsa de compras -->
+	<path
+        d="M105 65h90l20 90H85z"
+        fill="#b6c8c4"
+    />
+
+	<!-- Asa de la bolsa de compras -->
+	<path
+        d="M125 69V50a25 25 0 0150 0v19"
+        fill="none"
+        stroke="#71978e"
+        stroke-width="7"
+    />
+
+	<!-- Mensaje de imagen no disponible -->
+	<text
+        x="150"
+        y="190"
+        text-anchor="middle"
+        fill="#536a65"
+        font-family="sans-serif"
+        font-size="13">
+		Imagen no disponible
+	</text>
+
+</svg>

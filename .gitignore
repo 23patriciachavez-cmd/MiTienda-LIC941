@@ -1,0 +1,18 @@
+# Archivos temporales de Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Dependencias
+node_modules/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de registro
+*.log
+
+# Archivos comprimidos
+*.zip

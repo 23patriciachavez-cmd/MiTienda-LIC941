@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 460">
+
+	<!-- Definicion del degradado de fondo -->
+	<defs>
+		<linearGradient id="g">
+			<stop stop-color="#18313f" />
+			<stop offset="1" stop-color="#315d70" />
+		</linearGradient>
+	</defs>
+
+	<!-- Fondo principal -->
+	<rect
+        width="1200"
+        height="460"
+        fill="url(#g)"
+    />
+
+	<!-- Circulos decorativos -->
+	<circle
+        cx="965"
+        cy="240"
+        r="210"
+        fill="#fff"
+        opacity=".05"
+    />
+
+	<circle
+        cx="965"
+        cy="240"
+        r="185"
+        fill="none"
+        stroke="#fff"
+        opacity=".13"
+        stroke-width="2"
+    />
+
+	<!-- Marco de la computadora -->
+	<rect
+        x="700"
+        y="82"
+        width="420"
+        height="270"
+        rx="18"
+        fill="#b5d4d6"
+    />
+
+	<!-- Pantalla de la computadora -->
+	<rect
+        x="720"
+        y="101"
+        width="380"
+        height="226"
+        rx="9"
+        fill="#254d62"
+    />
+
+	<!-- Grafico dentro de la pantalla -->
+	<path
+        d="M745 280l90-86 80 46 117-110"
+        stroke="#78dfce"
+        stroke-width="12"
+        fill="none"
+    />
+
+	<!-- Base de la computadora -->
+	<path
+        d="M670 352h480l-42 45H712z"
+        fill="#d6e9e9"
+    />
+
+	<!-- Marco del telefono celular -->
+	<rect
+        x="1003"
+        y="232"
+        width="108"
+        height="190"
+        rx="17"
+        fill="#eac68b"
+    />
+
+	<!-- Pantalla del telefono celular -->
+	<rect
+        x="1015"
+        y="247"
+        width="84"
+        height="150"
+        rx="8"
+        fill="#295063"
+    />
+
+</svg>
