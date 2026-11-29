@@ -1,7 +1,19 @@
 
 # MiTienda
 
-**Un poquito de todo.**
+Tienda virtual desarrollada con AngularJS, JavaScript,
+HTML5 y CSS3.
+
+## Demostración en línea
+
+La aplicación se encuentra publicada mediante GitHub Pages
+y puede utilizarse directamente desde cualquier navegador web.
+
+**[Acceder a MiTienda](https://23patriciachavez-cmd.github.io/MiTienda-LIC941/)**
+
+[![Visitar tienda](https://img.shields.io/badge/Visitar-MiTienda-08776e?style=for-the-badge&logo=github)](https://23patriciachavez-cmd.github.io/MiTienda-LIC941/)
+
+--------------------------------------------------------------------------------------------------------------
 
 ## 1. Descripción del proyecto
 
