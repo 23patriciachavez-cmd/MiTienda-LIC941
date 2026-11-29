@@ -1,66 +1,221 @@
-# MiTienda — LIC941, Desafío Práctico 2
 
-Aplicación académica de tienda virtual desarrollada en AngularJS 1.8.3, HTML5, CSS3 y JavaScript. No utiliza Bootstrap, base de datos ni servidor de aplicaciones; el pago es una simulación y no solicita datos financieros.
+# MiTienda
 
-## Cómo ejecutar en Windows
+**Un poquito de todo.**
 
-1. Extraer el ZIP completo en una carpeta de trabajo.
-2. Abrir Visual Studio Code y elegir Archivo > Abrir carpeta > MiTienda.
-3. Instalar la extensión Live Server (Ritwick Dey) si no está instalada.
-4. Abrir index.html, clic derecho y elegir Open with Live Server. El navegador normalmente abre http://127.0.0.1:5500/ (usar el puerto que muestre VS Code).
-5. Si no se dispone de la extensión pero sí de Python, abrir la terminal de VS Code dentro de MiTienda, ejecutar `py -m http.server 5500` y abrir http://127.0.0.1:5500/.
-6. Se requiere Internet para descargar AngularJS desde CDN y consultar la API. Si falla la API, el catálogo utiliza `data/products.json`, con aviso visible. Si fallan las imágenes remotas, se muestra una ilustración de reemplazo. No abrir mediante doble clic si se quiere garantizar la lectura del JSON local.
+## 1. Descripción del proyecto
 
-## Archivos y responsabilidades
+MiTienda es una aplicación web de comercio electrónico
+desarrollada como parte del Desafío Práctico 2 de la
+asignatura Lenguajes Interpretados en el Cliente (LIC941)
+de la Universidad Don Bosco.
 
-- `index.html`: estructura, tarjetas dinámicas, slider, filtros y ventanas modales.
-- `css/styles.css`: diseño adaptable, tres columnas en escritorio, dos en tablet y una en móvil.
-- `js/app.js`: módulo AngularJS, servicio ProductService con `$http`, controlador, directivas, filtros, intervalos y eventos.
-- `js/cart.js`: objeto Cart y operaciones de agregar, cambiar cantidad, quitar, calcular y limpiar. Los precios se guardan en centavos para minimizar errores de redondeo.
-- `data/products.json`: copia de los 20 productos del JSON compartido en el desafío; no reemplaza el intento inicial de conexión a la API.
-- `img/`: tres ilustraciones SVG originales de los banners y una imagen alternativa.
-- `tests/cart.test.js`: pruebas de lógica en Node.js, sin dependencias adicionales.
+La aplicación permite explorar un catálogo de productos
+de diferentes categorías, realizar búsquedas, consultar
+información detallada de los productos y gestionar un
+carrito de compras mediante una interfaz dinámica,
+intuitiva y adaptable a diferentes dispositivos.
 
-## Decisiones y limitaciones
+## 2. Objetivo
 
-El enunciado menciona libros, pero se confirmó para el proyecto que la tienda vende productos variados. Se utilizan las categorías reales del JSON proporcionado: ropa, joyería y electrónica. También solicita AngularJS y a la vez indica JavaScript sin frameworks. Se priorizó el requisito explícito de AngularJS, utilizando JavaScript propio para el carrito y sin otros frameworks. Consultar al docente si exige modificar estas decisiones. AngularJS está fuera de soporte; se emplea únicamente por la consigna académica. No se persiste el carrito al recargar, ni se ejecutan pagos reales.
+Desarrollar una tienda virtual mediante tecnologías
+del lado del cliente, aplicando los conocimientos de
+JavaScript, AngularJS, HTML5 y CSS3, así como el consumo
+de servicios web, la manipulación de objetos, el manejo
+de eventos y la actualización dinámica de la interfaz.
 
-## Guía de defensa
+## 3. Tecnologías utilizadas
 
-1. AngularJS inicia mediante `ng-app="miTiendaApp"`. El controlador `StoreController as vm` mantiene el estado de la interfaz.
-2. `ProductService.remote()` usa `$http.get` para obtener el JSON desde la API. Se validan identificadores, títulos, categorías y precios. Si falla, `backup()` lee el archivo local.
-3. Las categorías se extraen del catálogo, evitando duplicados con `Set`. `ng-options` genera el menú y `ng-model` vincula el filtro y el texto de búsqueda.
-4. `ng-repeat` genera las tarjetas, y `filter` combina categoría exacta y búsqueda por título; `orderBy` organiza por ID. El nombre de categoría cambia automáticamente.
-5. `ng-click` abre el modal del producto, y `ng-if` muestra el contenido correspondiente. Cancelar no modifica el carrito.
-6. `Cart.add()` agrupa productos por ID, aumenta cantidad si existe y crea un objeto si es nuevo. `subtotal()` calcula precio por cantidad y `total()` suma los subtotales. El enlace de datos de AngularJS actualiza la interfaz.
-7. `pay()` conserva el monto pagado, limpia el carrito y muestra el modal de éxito. No hay procesamiento bancario.
-8. El slider tiene tres imágenes y utiliza `$interval` para cambiar cada 5.5 segundos; también permite control manual.
+- HTML5: estructura de la aplicación.
+- CSS3: diseño y adaptación de la interfaz.
+- JavaScript: lógica, validaciones y cálculos.
+- AngularJS 1.8.3: gestión dinámica de datos y eventos.
+- JSON: intercambio y almacenamiento de datos.
+- REST API: consumo de información de productos.
+- SVG: ilustraciones de los banners promocionales.
+- Git y GitHub: control de versiones del proyecto.
 
-## Verificación manual antes de entregar
+## 4. Funcionalidades
 
-| Caso | Resultado esperado | Estado inicial |
-|---|---|---|
-| Abrir por Live Server | Catálogo, slider y total $0.00 | Pendiente de comprobar en navegador |
-| Seleccionar Electrónica | Solo productos de electrónica | Pendiente |
-| Buscar Samsung en Electrónica | Solo productos cuyo título coincide | Pendiente |
-| Buscar texto inexistente | Mensaje sin resultados | Pendiente |
-| Abrir detalles y cancelar | Modal cerrado, carrito igual | Pendiente |
-| Agregar dos veces primer producto (si se usan datos de respaldo) | Una fila, cantidad 2, subtotal $219.90 | Lógica comprobada; interfaz pendiente |
-| Agregar segundo producto | Total $242.20 con el ejemplo anterior | Lógica comprobada; interfaz pendiente |
-| Modificar cantidad y quitar | Subtotales y total actualizados | Lógica comprobada; interfaz pendiente |
-| Abrir carrito vacío | Botón Pagar desactivado | Pendiente |
-| Pagar con productos | Mensaje de éxito y total $0.00 | Lógica de limpieza comprobada; interfaz pendiente |
-| Desconectar API manteniendo acceso a CDN | Catálogo local y aviso | Pendiente |
-| Revisar en móvil | Tarjetas y modales adaptables | Pendiente |
+- Catálogo dinámico de productos.
+- Consumo de información mediante una API REST.
+- Slider automático con tres banners promocionales.
+- Filtrado de productos por categoría.
+- Búsqueda de productos por nombre.
+- Visualización detallada de productos mediante modales.
+- Incorporación de productos al carrito de compras.
+- Modificación de cantidades.
+- Eliminación de productos del carrito.
+- Cálculo automático de subtotales y total de compra.
+- Simulación de pago.
+- Confirmación de compra exitosa.
+- Validación y manejo de errores.
+- Diseño adaptable a diferentes tamaños de pantalla.
 
-Para ejecutar pruebas automáticas, si se tiene Node.js instalado, abrir la terminal en el proyecto y ejecutar:
+## 5. Categorías de productos
 
-```sh
+La aplicación cuenta con las siguientes categorías:
+
+- Ropa de hombre.
+- Ropa de mujer.
+- Joyería.
+- Electrónica.
+
+Las categorías se generan dinámicamente a partir
+de la información recibida del servicio web.
+
+## 6. Servicio web
+
+Para obtener la información de los productos se utiliza
+Fake Store API.
+
+Endpoint:
+
+https://fakestoreapi.com/products
+
+La información obtenida incluye:
+
+- Identificador del producto.
+- Nombre.
+- Precio.
+- Descripción.
+- Categoría.
+- Imagen.
+- Valoración.
+
+El sistema cuenta con un archivo JSON de respaldo
+para gestionar posibles interrupciones del servicio web.
+
+## 7. Estructura del proyecto
+
+```text
+MiTienda/
+│
+├── css/
+│   └── styles.css
+│
+├── data/
+│   └── products.json
+│
+├── img/
+│   ├── placeholder.svg
+│   ├── slide-fashion.svg
+│   ├── slide-jewelry.svg
+│   └── slide-tech.svg
+│
+├── js/
+│   ├── app.js
+│   └── cart.js
+│
+├── tests/
+│   └── cart.test.js
+│
+├── .gitignore
+├── index.html
+└── README.md
+```
+
+### Descripción de los archivos principales
+
+| Archivo | Descripción |
+|---|---|
+| index.html | Estructura principal de la aplicación. |
+| styles.css | Diseño y estilos de la interfaz. |
+| app.js | Módulo, servicios, directivas y controlador de AngularJS. |
+| cart.js | Lógica y operaciones del carrito de compras. |
+| products.json | Catálogo de productos de respaldo. |
+| cart.test.js | Pruebas automatizadas del carrito. |
+| img/ | Recursos gráficos de la aplicación. |
+
+## 8. Funcionamiento del carrito de compras
+
+El carrito se administra mediante un objeto JavaScript
+denominado Cart, que permite realizar las siguientes
+operaciones:
+
+| Método | Función |
+|---|---|
+| add() | Agregar productos. |
+| change() | Modificar cantidades. |
+| remove() | Eliminar productos. |
+| subtotal() | Calcular el subtotal por producto. |
+| total() | Calcular el total de la compra. |
+| count() | Contabilizar las unidades agregadas. |
+| clear() | Vaciar el carrito. |
+
+Los cálculos monetarios se realizan utilizando valores
+enteros en centavos para minimizar errores de precisión
+decimal.
+
+## 9. Validaciones
+
+La aplicación incorpora validaciones para:
+
+- Identificar productos con información incorrecta.
+- Evitar identificadores duplicados en el catálogo.
+- Rechazar precios negativos.
+- Controlar las cantidades de productos.
+- Impedir el pago cuando el carrito está vacío.
+- Gestionar errores de conexión con el servicio web.
+- Sustituir imágenes que no se encuentren disponibles.
+- Mostrar mensajes cuando no existen resultados de búsqueda.
+
+## 10. Pruebas unitarias
+
+El proyecto incluye 19 comprobaciones automatizadas
+orientadas a verificar el funcionamiento del carrito
+de compras.
+
+Las pruebas abarcan:
+
+- Incorporación de productos.
+- Control de cantidades.
+- Cálculo de subtotales.
+- Cálculo del total.
+- Eliminación de productos.
+- Validación de datos incorrectos.
+- Vaciado del carrito.
+
+Para ejecutar las pruebas automatizadas, se puede
+utilizar Node.js mediante el siguiente comando:
+
+```bash
 node tests/cart.test.js
 ```
 
-Resultado de la preparación: 19 comprobaciones de carrito aprobadas; sintaxis de los dos archivos JavaScript verificada. La ejecución integral en navegador no se verificó en el entorno de preparación por falta de acceso al CDN; la API también respondió 403 a una consulta de verificación. Realizar las pruebas manuales anteriores desde el equipo de entrega.
+Node.js es opcional y no constituye un requisito
+para utilizar la aplicación web.
 
-## Entrega
+## 11. Ejecución del proyecto
 
-Personalizar nombre, diseño o textos con el equipo y comprender el código antes de entregar. Agregar los nombres reales de los integrantes si el docente lo requiere. Comprimir la carpeta completa MiTienda en ZIP y subir al Aula Digital. No se requiere instalar Node.js para ejecutar la aplicación en el navegador; solo para ejecutar las pruebas automatizadas.
+1. Descargar o clonar el repositorio.
+2. Acceder a la carpeta del proyecto.
+3. Abrir el archivo index.html en un navegador web.
+
+Se requiere conexión a Internet para cargar AngularJS
+y consultar el servicio web de productos.
+
+También puede ejecutarse mediante un servidor web local
+para garantizar el acceso al archivo JSON de respaldo.
+
+La aplicación no requiere una base de datos ni un
+servidor de aplicaciones.
+
+## 12. Alcance del proyecto
+
+MiTienda ha sido desarrollada con fines académicos.
+
+Las operaciones de compra y pago son simuladas.
+La aplicación no realiza transacciones financieras
+reales ni solicita información bancaria.
+
+---
+
+## Información académica
+
+- Universidad Don Bosco.
+- Asignatura: Lenguajes Interpretados en el Cliente.
+- Código: LIC941.
+- Actividad: Desafío Práctico 2.
+- Proyecto: MiTienda.
+- Año: 2026.
