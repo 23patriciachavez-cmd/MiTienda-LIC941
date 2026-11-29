@@ -4,6 +4,8 @@
 Tienda virtual desarrollada con AngularJS, JavaScript,
 HTML5 y CSS3.
 
+Website: https://23patriciachavez-cmd.github.io/MiTienda-LIC941/
+
 ## Demostración en línea
 
 La aplicación se encuentra publicada mediante GitHub Pages
